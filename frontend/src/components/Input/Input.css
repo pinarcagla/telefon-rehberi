@@ -1,0 +1,29 @@
+.input {
+
+    width: 100%;
+
+    padding: 0.8rem 1rem;
+
+    border-radius: var(--radius-md);
+
+    border: 1px solid #ddd;
+
+    background: var(--color-surface);
+
+    color: var(--color-text);
+
+    font-size: 1rem;
+
+    transition: var(--transition-normal);
+
+}
+
+
+
+.input:focus {
+
+    border-color: var(--color-accent);
+
+    box-shadow: 0 0 0 3px rgba(245,203,215,0.4);
+
+}

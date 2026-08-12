@@ -1,0 +1,152 @@
+.home-page {
+
+    padding: 2rem;
+    
+
+}
+
+
+
+.home-page h1 {
+
+    color: var(--color-primary);
+
+    margin-bottom: 2rem;
+
+}
+
+
+
+.kisi-listesi {
+
+    display: grid;
+
+    grid-template-columns: repeat(
+        auto-fill,
+        minmax(250px,1fr)
+    );
+
+    gap: 1.5rem;
+
+}
+
+
+
+.kisi-card {
+
+    background: var(--color-secondary);
+
+    padding: 1.5rem;
+
+    border-radius: 12px;
+
+    box-shadow: var(--shadow-md);
+
+}
+
+
+
+.kisi-card h3 {
+
+    color: var(--color-accent);
+
+    margin-bottom: .7rem;
+
+}
+
+
+.search-input {
+
+    flex: 1;
+
+    max-width: 420px;
+
+    padding: 0.9rem 1.2rem;
+
+    background: var(--color-surface);
+
+    color: var(--color-primary);
+
+    border: 1px solid rgba(68, 47, 42, 0.25);
+
+    border-radius: 14px;
+
+    font-size: 1rem;
+
+    font-weight: 500;
+
+    outline: none;
+
+    transition: var(--transition-normal);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+
+.search-box {
+
+    display: flex;
+
+    gap: 1rem;
+
+    margin-bottom: 2.5rem;
+
+    align-items: center;
+
+}
+
+
+.search-input::placeholder {
+
+    color: rgba(7, 13, 13, 0.45);
+
+}
+
+
+
+.search-input:focus {
+
+    border-color: var(--color-accent);
+
+    box-shadow: 
+        0 0 0 4px rgba(245, 203, 215, 0.35);
+
+}
+
+.kisi-card p {
+
+    color: var(--color-surface);
+
+    margin: .4rem 0;
+
+}
+
+.search-box button {
+
+    padding: .9rem 1.8rem;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: var(--color-accent);
+
+    color: var(--color-primary);
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition-normal);
+
+    box-shadow: var(--shadow-sm);
+
+}
+
+
+.search-box button:hover {
+
+    transform: translateY(-2px);
+
+}

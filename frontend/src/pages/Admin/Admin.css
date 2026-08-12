@@ -1,0 +1,177 @@
+.admin-page {
+
+    padding: 2rem;
+
+}
+
+.person-form {
+
+    margin: 2rem 0;
+
+    padding: 2rem;
+
+    background: #3b2b33;
+
+    border-radius: 15px;
+
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 1rem;
+
+}
+
+
+
+.person-form input {
+
+    padding: .8rem 1rem;
+
+    border-radius: 10px;
+
+    border: none;
+
+    outline: none;
+
+    background: #fff8f2;
+
+    color: #3b2b33;
+
+}
+
+
+
+.person-form button {
+
+    grid-column: 1 / -1;
+
+    padding: .9rem;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--color-accent);
+
+    color: #3b2b33;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+}
+
+.admin-header {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 2rem;
+
+}
+
+
+
+.admin-header h1 {
+
+    color: var(--color-primary);
+
+}
+
+
+
+.admin-header button {
+
+    padding: .8rem 1.2rem;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: var(--color-accent);
+
+    cursor: pointer;
+
+    font-weight: 600;
+
+}
+
+
+
+.table-container {
+
+    overflow-x: auto;
+
+}
+
+
+
+table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+     background: #3b2b33;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+
+}
+
+
+
+th {
+
+    text-align: left;
+
+    padding: 1rem;
+
+    background: var(--color-secondary);
+
+    color: var(--color-accent);
+
+}
+
+
+
+td {
+
+    padding: 1rem;
+
+     color: var(--color-accent);
+
+    border-bottom: 1px #3b2b33;
+
+}
+
+
+
+td button {
+
+    padding: .5rem 1rem;
+
+    border: none;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+    
+
+}
+
+
+td:last-child {
+
+    display: flex;
+
+    gap: .7rem;
+
+    align-items: center;
+
+}
