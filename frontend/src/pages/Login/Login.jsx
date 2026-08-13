@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import api from "../../api/axios";
 import { login as loginUser } from "../../../../shared/api/auth";
 
 import Input from "../../components/Input/Input";
@@ -32,10 +31,7 @@ function Login() {
         e.preventDefault();
 
         try {
-            const response = await loginUser(
-                api,
-                formData
-            );
+            const response = await loginUser(formData);
 
             login(
                 response.data.token,
@@ -52,9 +48,9 @@ function Login() {
             console.log("LOGIN ERROR:", error);
             console.log("STATUS:", error.response?.status);
             console.log("DATA:", error.response?.data);
-console.log("REQUEST DATA:", formData);
-    console.log("REQUEST URL:", error.config?.url);
-    console.log("REQUEST HEADERS:", error.config?.headers);
+            console.log("REQUEST DATA:", formData);
+            console.log("REQUEST URL:", error.config?.url);
+            console.log("REQUEST HEADERS:", error.config?.headers);
             alert("Email veya şifre hatalı");
         }
     };

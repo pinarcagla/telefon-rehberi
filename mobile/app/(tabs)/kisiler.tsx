@@ -13,8 +13,6 @@ import {
   Modal,
   Alert,
 } from "react-native";
-
-import api from "@/api/axios";
 import {
   getKisiler,
   searchKisiler,
@@ -51,7 +49,7 @@ export default function Kisiler() {
 
   const kisileriGetir = async () => {
     try {
-      const response = await getKisiler(api);
+      const response = await getKisiler();
       setKisiler(response.data);
     } catch (error) {
       console.log("Kişiler alınamadı:", error);
@@ -69,7 +67,7 @@ export default function Kisiler() {
         return;
       }
 
-      const response = await searchKisiler(api, value);
+      const response = await searchKisiler(value);
 
       setKisiler(response.data);
     } catch (error) {
@@ -97,7 +95,7 @@ export default function Kisiler() {
 
   const kisiyiGuncelle = async (id: number) => {
     try {
-      await updateKisi(api, id, {
+      await updateKisi(id, {
         ad: ad,
         soyad: soyad,
          birim: birim,

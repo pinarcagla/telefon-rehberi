@@ -1,19 +1,9 @@
-export const getProfile = (api) => {
-  return api.get("/profile");
+import { getApi } from "./axios";
+
+export const getProfile = () => {
+    return getApi().get("/profile");
 };
 
-export const updateProfile = (api, data) => {
-  return api.put("/profile", data);
+export const updateProfile = (data) => {
+    return getApi().put("/profile", data);
 };
-
-
-
-
-
-/*export const getProfile = (api) => {
-    return api.get("/profile");
-};
-
-export const updateProfile = (api, data) => {
-    return api.put("/profile", data);
-};*/

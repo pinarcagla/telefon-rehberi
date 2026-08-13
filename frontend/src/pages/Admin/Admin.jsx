@@ -1,7 +1,5 @@
 import { useEffect, useState } from "react";
 
-import api from "../../api/axios";
-
 import {
     getKisiler,
     updateKisi,
@@ -37,7 +35,7 @@ function Admin() {
 
         try {
 
-            const response = await getKisiler(api);
+            const response = await getKisiler();
 
             setKisiler(response.data);
 
@@ -89,7 +87,7 @@ function Admin() {
 
         try {
 
-            await deleteKisi(api, id);
+            await deleteKisi(id);
 
             setKisiler(
                 kisiler.filter(
@@ -116,7 +114,6 @@ function Admin() {
             if (editingId) {
 
                 const response = await updateKisi(
-                    api,
                     editingId,
                     formData
                 );
@@ -133,7 +130,6 @@ function Admin() {
             else {
 
                 const response = await createKisi(
-                    api,
                     formData
                 );
 

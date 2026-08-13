@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-
-import api from "../../api/axios";
 import {
     getProfile,
     updateProfile
@@ -37,7 +35,7 @@ function Profile() {
 
         try {
 
-            const response = await getProfile(api);
+            const response = await getProfile();
 
 
             setProfile(response.data);
@@ -87,7 +85,6 @@ function Profile() {
 
 
             const response = await updateProfile(
-                  api,
                   formData
             );
 

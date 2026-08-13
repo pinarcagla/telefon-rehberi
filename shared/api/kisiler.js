@@ -1,23 +1,25 @@
-export const getKisiler = (api) => {
-    return api.get("/kisiler");
+import { getApi } from "./axios";
+
+export const getKisiler = () => {
+    return getApi().get("/kisiler");
 };
 
-export const searchKisiler = (api, ad) => {
-    return api.get("/kisiler/search", {
+export const searchKisiler = (ad) => {
+    return getApi().get("/kisiler/search", {
         params: {
             ad: ad
         }
     });
 };
 
-export const updateKisi = (api, id, data) => {
-    return api.put(`/kisiler/${id}`, data);
+export const updateKisi = (id, data) => {
+    return getApi().put(`/kisiler/${id}`, data);
 };
 
-export const deleteKisi = (api, id) => {
-    return api.delete(`/kisiler/${id}`);
+export const deleteKisi = (id) => {
+    return getApi().delete(`/kisiler/${id}`);
 };
 
-export const createKisi = (api, data) => {
-    return api.post("/kisiler", data);
+export const createKisi = (data) => {
+    return getApi().post("/kisiler", data);
 };

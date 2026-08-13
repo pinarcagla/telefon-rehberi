@@ -13,8 +13,6 @@ import {
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { router } from "expo-router";
-
-import api from "@/api/axios";
 import {
   getKisiler,
   searchKisiler,
@@ -43,7 +41,7 @@ export default function Home() {
 
   const kisileriGetir = async () => {
     try {
-      const response = await getKisiler(api);
+      const response = await getKisiler();
 
       console.log("KİŞİLER STATUS:", response.status);
       console.log("KİŞİLER DATA:", response.data);
@@ -67,7 +65,7 @@ export default function Home() {
         return;
       }
 
-      const response = await searchKisiler(api, value);
+      const response = await searchKisiler(value);
 
       setKisiler(response.data);
     } catch (error) {

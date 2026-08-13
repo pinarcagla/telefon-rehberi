@@ -11,8 +11,6 @@ import {
 import { router } from "expo-router";
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
-
-import api from "@/api/axios";
 import { login as loginUser } from "@shared/api/auth";
 
 import { loginStyles } from "@/styles/loginStyles";
@@ -28,7 +26,7 @@ export default function Login() {
 
   const login = async () => {
     try {
-      const response = await loginUser(api, {
+      const response = await loginUser({
   email: email,
   password: password,
 });

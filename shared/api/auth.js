@@ -1,7 +1,9 @@
-export const login = (api, data) => {
-    return api.post("/auth/login", data);
+import { getApi } from "./axios";
+
+export const login = (data) => {
+    return getApi().post("/auth/login", data);
 };
 
-export const registerUser = (api, data) => {
-    return api.post("/auth/register", data);
+export const registerUser = (data) => {
+    return getApi().post("/auth/register", data);
 };

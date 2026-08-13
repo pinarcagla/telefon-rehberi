@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import api from "../../api/axios";
 import { registerUser } from "../../../../shared/api/auth";
 
 import Input from "../../components/Input/Input";
@@ -62,7 +61,6 @@ function Register() {
 
 
             await registerUser(
-                  api,
                   formData
             );
 

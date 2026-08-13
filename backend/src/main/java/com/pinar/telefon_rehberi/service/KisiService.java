@@ -5,6 +5,10 @@ import com.pinar.telefon_rehberi.dto.KisiRequestDTO;
 import com.pinar.telefon_rehberi.dto.KisiResponseDTO;
 import com.pinar.telefon_rehberi.entity.Kisi;
 import com.pinar.telefon_rehberi.repository.KisiRepository;
+import com.pinar.telefon_rehberi.entity.User;
+import com.pinar.telefon_rehberi.repository.UserRepository;
+
+import org.springframework.transaction.annotation.Transactional;
 
 
 import org.springframework.stereotype.Service;
@@ -18,14 +22,19 @@ public class KisiService {
 
 
     private final KisiRepository kisiRepository;
+    private final UserRepository userRepository;
 
 
 
-    public KisiService(KisiRepository kisiRepository) {
+    public KisiService(
+        KisiRepository kisiRepository,
+        UserRepository userRepository
+) {
 
-        this.kisiRepository = kisiRepository;
+    this.kisiRepository = kisiRepository;
+    this.userRepository = userRepository;
 
-    }
+}
 
 
 
@@ -169,15 +178,29 @@ public KisiResponseDTO kisiEkle(KisiRequestDTO request) {
 
 
     // Silme
-    public void kisiSil(Long id) {
+  @Transactional
+public void kisiSil(Long id) {
 
     Kisi kisi = kisiRepository.findById(id)
-            .orElseThrow(() -> 
-                    new RuntimeException("Kişi bulunamadı")
+            .orElseThrow(() ->
+                    new RuntimeException("Kişi bulunamadı: " + id)
             );
 
-    kisiRepository.delete(kisi);
+    User user = kisi.getUser();
 
+    if (user != null) {
+        user.setKisi(null);
+        kisi.setUser(null);
+    }
+
+    kisiRepository.saveAndFlush(kisi);
+
+    kisiRepository.delete(kisi);
+    kisiRepository.flush();
+
+    if (user != null) {
+        userRepository.delete(user);
+    }
 }
 
 

@@ -1,6 +1,4 @@
 import { useEffect, useState } from "react";
-
-import api from "../../api/axios";
 import {
     getKisiler,
     searchKisiler
@@ -36,7 +34,7 @@ function Home() {
         try {
 
 
-            const response = await getKisiler(api);
+            const response = await getKisiler();
 
               setKisiler(response.data);
 
@@ -79,7 +77,7 @@ function Home() {
 
 
 
-        const response = await searchKisiler(api, value);
+        const response = await searchKisiler(value);
         setKisiler(response.data);
 
 
@@ -115,7 +113,7 @@ function Home() {
 
 
 
-           const response = await searchKisiler(api, search);
+           const response = await searchKisiler(search);
 
            setKisiler(response.data);
 

@@ -12,8 +12,6 @@ import {
 
 import { profilStyles } from "@/styles/profilStyles";
 import { router } from "expo-router";
-
-import api from "@/api/axios";
 import {
   getProfile,
   updateProfile,
@@ -45,7 +43,7 @@ export default function Profil() {
 
   const profiliGetir = async () => {
     try {
-      const response = await getProfile(api);
+      const response = await getProfile();
 
       setProfile(response.data);
       setTelefon(response.data.telefon);
@@ -83,7 +81,7 @@ export default function Profil() {
     if (!profile) return;
 
     try {
-      const response = await updateProfile(api, {
+      const response = await updateProfile({
       telefon: telefon,
       ad: profile.ad,
       soyad: profile.soyad,
